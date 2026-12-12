@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --color-ink: #2d1b46;
+  --color-muted: #6f5f86;
+  --color-grape: #7c3aed;
+  --color-rose: #ec4899;
+  --color-peach: #fb923c;
+  --color-mint: #14b8a6;
+}
+
+body { @apply font-sans text-ink antialiased; background: #fbf7ff; min-height: 100vh; }
+
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition duration-300 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@layer components {
+  .glass { @apply rounded-3xl border border-white/80 bg-white/65 backdrop-blur-xl; box-shadow: 0 20px 50px -24px rgb(124 58 237 / .35); }
+  .btn-primary { @apply btn text-white hover:-translate-y-0.5; background: linear-gradient(110deg,#7c3aed,#db2777,#7c3aed); background-size: 200% 100%; box-shadow: 0 12px 28px -10px #db2777; }
+  .btn-primary:hover { background-position: 100% 0; }
+  .btn-soft { @apply btn border border-violet-200 bg-white/80 text-grape hover:-translate-y-0.5 hover:bg-white; }
+  .field { @apply w-full rounded-2xl border border-violet-100 bg-white/90 py-3 pr-4 pl-11 text-sm outline-none transition focus:border-grape focus:ring-4 focus:ring-violet-200/60; }
+}
+
+.gradient-text { background: linear-gradient(100deg,#7c3aed,#ec4899,#fb923c,#7c3aed); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 8s linear infinite; }
+.blob { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: .55; animation: drift 18s ease-in-out infinite alternate; }
+.petal { position: absolute; bottom: -40px; animation: rise linear infinite; }
+.float { animation: float 5s ease-in-out infinite; }
+.blink { transform-origin: center; transform-box: fill-box; animation: blink 4.5s infinite; }
+
+@keyframes shimmer { to { background-position: 300% 0; } }
+@keyframes drift { to { transform: translate(12vw, 10vh) scale(1.25); } }
+@keyframes rise { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10%, 85% { opacity: .7; } 100% { transform: translateY(-110vh) rotate(320deg); opacity: 0; } }
+@keyframes float { 50% { transform: translateY(-14px); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .petal { display: none; }
+}
