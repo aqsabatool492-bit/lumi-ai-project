@@ -20,3 +20,4 @@ University Services and IT Support are configured in `src/config/services.js`.
 
 ## Planned stack
 React + Tailwind, Java Spring Boot REST API, Oracle 19c, Dialogflow ES.
+cloudflare deployement setup
